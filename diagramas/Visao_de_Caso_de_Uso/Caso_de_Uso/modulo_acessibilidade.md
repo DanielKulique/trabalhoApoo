@@ -1,21 +1,28 @@
-# Modulo Acessibilidade
+﻿# Modulo Acessibilidade
 
 ## Diagrama de Caso de Uso
 
-```mermaid
-flowchart LR
-    explorador((Explorador))
-    mestre((Mestre da Jornada))
-    pedagogo((Pedagogo))
+```plantuml
+@startuml
+left to right direction
 
-    uc1([Cadastrar Perfil])
-    uc2([Configurar Contraste])
-    uc3([Configurar Volume])
-    uc4([Consultar Perfil])
+actor "Explorador" as explorador
+actor "Mestre da Jornada" as mestre
+actor "Pedagogo" as pedagogo
 
-    mestre --> uc1
-    pedagogo --> uc1
-    explorador --> uc4
-    uc1 -.-> uc2
-    uc1 -.-> uc3
+rectangle "Sistema Gamificado de Atividades - Modulo Acessibilidade" as sistema {
+    usecase "Cadastrar Perfil" as uc_cadastrar
+    usecase "Configurar Contraste" as uc_contraste
+    usecase "Configurar Volume" as uc_volume
+    usecase "Consultar Perfil" as uc_consultar
+}
+
+mestre --> uc_cadastrar
+pedagogo --> uc_cadastrar
+explorador --> uc_consultar
+uc_cadastrar .> uc_contraste : <<include>>
+uc_cadastrar .> uc_volume : <<include>>
+
+@enduml
 ```
+

@@ -1,23 +1,30 @@
-# Modulo Avaliacao
+﻿# Modulo Avaliacao
 
 ## Diagrama de Caso de Uso
 
-```mermaid
-flowchart LR
-    mestre((Mestre da Jornada))
-    pedagogo((Pedagogo))
-    sistemaia((SistemaIA))
+```plantuml
+@startuml
+left to right direction
 
-    uc1([Avaliar Aluno])
-    uc2([Consultar Analise Estatistica])
-    uc3([Consultar Carta de Progresso])
-    uc4([Consultar Diario])
-    uc5([Criar Emblema])
+actor "Mestre da Jornada" as mestre
+actor "Pedagogo" as pedagogo
+actor "SistemaIA" as sistemaia
 
-    mestre --> uc1
-    mestre --> uc4
-    pedagogo --> uc2
-    pedagogo --> uc3
-    uc1 -.-> uc5
-    sistemaia --> uc3
+rectangle "Sistema Gamificado de Atividades - Modulo Avaliacao" as sistema {
+    usecase "Avaliar Aluno" as uc_avaliar
+    usecase "Consultar Analise Estatistica" as uc_analise
+    usecase "Consultar Carta de Progresso" as uc_carta
+    usecase "Consultar Diario" as uc_diario
+    usecase "Criar Emblema" as uc_emblema
+}
+
+mestre --> uc_avaliar
+mestre --> uc_diario
+pedagogo --> uc_analise
+pedagogo --> uc_carta
+sistemaia --> uc_carta
+uc_avaliar .> uc_emblema : <<include>>
+
+@enduml
 ```
+

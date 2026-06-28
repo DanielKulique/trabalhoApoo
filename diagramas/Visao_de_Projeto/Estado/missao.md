@@ -1,24 +1,30 @@
-# Missao
+﻿# Missao
 
 ## Diagrama de Estado - Classe Missao
 
-```mermaid
-stateDiagram-v2
-    [*] --> Criada : MestreJornada.criarMissao()
-    Criada --> Ativa : [dataInicio atingida] / sistema ativa missao
-    Criada --> Cancelada : MestreJornada.cancelar()
-    Ativa --> EmAvaliacao : [dataFim atingida] / encerrar participacoes
-    EmAvaliacao --> Concluida : [todos avaliados] / MestreJornada.registrarEvolucao()
-    EmAvaliacao --> EmAvaliacao : [pendentes] / MestreJornada.registrarEvolucao()
-    Concluida --> Arquivada : [fim do ano letivo] / sistema arquiva
-    Cancelada --> [*]
-    Arquivada --> [*]
+```plantuml
+@startuml
+[*] --> Criada : MestreJornada.criarMissao()
 
-    state Ativa {
-        [*] --> AguardandoParticipacao
-        AguardandoParticipacao --> EmExecucao : Explorador.realizarMissao()
-        EmExecucao --> AguardandoParticipacao : [outros exploradores pendentes]
-        EmExecucao --> PrazoEsgotado : [dataFim atingida]
-        PrazoEsgotado --> [*]
-    }
+Criada --> Ativa : iniciar [dataInicio atingida] / sistema ativa missao
+Criada --> Cancelada : MestreJornada.cancelar()
+
+Ativa --> EmAvaliacao : encerrar [dataFim atingida] / encerrar participacoes
+EmAvaliacao --> Concluida : avaliar [todos avaliados] / MestreJornada.registrarEvolucao()
+EmAvaliacao --> EmAvaliacao : reavaliar [pendentes] / MestreJornada.registrarEvolucao()
+Concluida --> Arquivada : arquivar [fim do ano letivo] / sistema arquiva
+
+Cancelada --> [*]
+Arquivada --> [*]
+
+state "Ativa" as ativa_composta {
+    [*] --> AguardandoParticipacao
+    AguardandoParticipacao --> EmExecucao : Explorador.realizarMissao()
+    EmExecucao --> AguardandoParticipacao : retorno [outros exploradores pendentes]
+    EmExecucao --> PrazoEsgotado : timeout [dataFim atingida]
+    PrazoEsgotado --> [*]
+}
+
+@enduml
 ```
+

@@ -1,23 +1,30 @@
-# Modulo Missao
+﻿# Modulo Missao
 
 ## Diagrama de Caso de Uso
 
-```mermaid
-flowchart LR
-    explorador((Explorador))
-    mestre((Mestre da Jornada))
+```plantuml
+@startuml
+left to right direction
 
-    uc1([Concluir Missao])
-    uc2([Consultar Mapa])
-    uc3([Consultar Missao])
-    uc4([Criar Missao])
-    uc5([Personalizar Cenario])
-    uc6([Realizar Missao])
+actor "Explorador" as explorador
+actor "Mestre da Jornada" as mestre
 
-    explorador --> uc1
-    explorador --> uc2
-    explorador --> uc3
-    explorador --> uc5
-    explorador --> uc6
-    mestre --> uc4
+rectangle "Sistema Gamificado de Atividades - Modulo Missao" as sistema {
+    usecase "Concluir Missao" as uc_concluir
+    usecase "Consultar Mapa" as uc_mapa
+    usecase "Consultar Missao" as uc_consultar
+    usecase "Criar Missao" as uc_criar
+    usecase "Personalizar Cenario" as uc_cenario
+    usecase "Realizar Missao" as uc_realizar
+}
+
+explorador --> uc_concluir
+explorador --> uc_mapa
+explorador --> uc_consultar
+explorador --> uc_cenario
+explorador --> uc_realizar
+mestre --> uc_criar
+
+@enduml
 ```
+

@@ -1,38 +1,57 @@
-# Realizar Acesso com Pulseira
+﻿# Realizar Acesso com Pulseira
 
 ## Diagrama de Sequencia - Acessar Sistema
 
-```mermaid
-sequenceDiagram
-    participant aluno as "aluno : Explorador"
-    participant ctrl as "ctrl : ControladorAcesso"
-    participant id as "id : IdentidadeDigital"
-    participant perfil as "perfil : PerfilHeroi"
-    participant eq as "eq : EquipamentoApoio"
+```plantuml
+@startuml
+autonumber
 
-    aluno->>ctrl: aproximarPulseira(codigoNFC)
-    ctrl->>id: validarAcesso(codigo)
-    id-->>ctrl: acessoValido
+actor "aluno : Explorador" as aluno
+participant "ctrl : ControladorAcesso" as ctrl
+participant "id : IdentidadeDigital" as id
+participant "perfil : PerfilHeroi" as perfil
+participant "eq : EquipamentoApoio" as eq
 
-    alt codigo valido
-        ctrl->>perfil: carregarPerfil()
-        perfil-->>ctrl: dadosPerfil
-        ctrl->>ctrl: verificarDeficiencia()
-        opt possuiDeficiencia
-            ctrl->>eq: ativar()
-            eq-->>ctrl: apoioAtivado
-        end
-        alt primeiroAcesso
-            ctrl-->>aluno: exibirTelaEscolhaAvatar()
-            aluno->>ctrl: informarAvatar()
-            ctrl->>perfil: salvarAvatar()
-            perfil-->>ctrl: avatarSalvo
-        else acesso recorrente
-            ctrl->>ctrl: manterAvatarAtual()
-        end
-        ctrl->>ctrl: carregarTelaInicial()
-        ctrl-->>aluno: exibirMapaTesouro()
-    else codigo invalido
-        ctrl-->>aluno: exibirErroCodigoInvalido()
+aluno -> ctrl : aproximarPulseira(codigoNFC)
+activate ctrl
+ctrl -> id : validarAcesso(codigo)
+activate id
+id --> ctrl : acessoValido
+deactivate id
+
+alt codigo valido
+    ctrl -> perfil : carregarPerfil()
+    activate perfil
+    perfil --> ctrl : dadosPerfil
+    deactivate perfil
+
+    ctrl -> ctrl : verificarDeficiencia()
+
+    opt possuiDeficiencia
+        ctrl -> eq : ativar()
+        activate eq
+        eq --> ctrl : apoioAtivado
+        deactivate eq
     end
+
+    alt primeiroAcesso
+        ctrl -> aluno : exibirTelaEscolhaAvatar()
+        aluno -> ctrl : informarAvatar()
+        ctrl -> perfil : salvarAvatar()
+        activate perfil
+        perfil --> ctrl : avatarSalvo
+        deactivate perfil
+    else acesso recorrente
+        ctrl -> ctrl : manterAvatarAtual()
+    end
+
+    ctrl -> ctrl : carregarTelaInicial()
+    ctrl -> aluno : exibirMapaTesouro()
+else codigo invalido
+    ctrl -> aluno : exibirErroCodigoInvalido()
+end
+
+deactivate ctrl
+@enduml
 ```
+

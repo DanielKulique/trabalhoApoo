@@ -1,24 +1,37 @@
-# Realizar Acesso com Pulseira
+﻿# Realizar Acesso com Pulseira
 
 ## Diagrama de Comunicacao
 
-```mermaid
-flowchart LR
-    aluno["aluno : Explorador"]
-    ctrl["ctrl : ControladorAcesso"]
-    id["id : IdentidadeDigital"]
-    perfil["perfil : PerfilHeroi"]
-    eq["eq : EquipamentoApoio"]
+```plantuml
+@startuml
+autonumber
 
-    aluno -- "1: aproximarPulseira(codigoNFC)" --> ctrl
-    ctrl -- "2: validarAcesso(codigo)" --> id
-    id -- "2.1: retorno identidade confirmada" --> ctrl
-    ctrl -- "3: carregarPerfil(exploradorId)" --> perfil
-    perfil -- "3.1: retorno dadosPerfil" --> ctrl
-    ctrl -- "4: verificarDeficiencia()" --> ctrl
-    ctrl -- "5: ativar()" --> eq
-    eq -- "5.1: retorno equipamento configurado" --> ctrl
-    ctrl -- "6: escolherAvatar()" --> aluno
-    aluno -- "7: salvarAvatar()" --> ctrl
-    ctrl -- "8: exibirMapaTesouro()" --> aluno
+actor "aluno : Explorador" as aluno
+participant "ctrl : ControladorAcesso" as ctrl
+participant "id : IdentidadeDigital" as id
+participant "perfil : PerfilHeroi" as perfil
+participant "eq : EquipamentoApoio" as eq
+
+aluno -> ctrl : aproximarPulseira(codigoNFC)
+activate ctrl
+ctrl -> id : validarAcesso(codigo)
+activate id
+id --> ctrl : identidade confirmada
+deactivate id
+ctrl -> perfil : carregarPerfil(exploradorId)
+activate perfil
+perfil --> ctrl : dadosPerfil
+deactivate perfil
+ctrl -> ctrl : verificarDeficiencia()
+ctrl -> eq : ativar()
+activate eq
+eq --> ctrl : equipamento configurado
+deactivate eq
+ctrl -> aluno : escolherAvatar()
+aluno -> ctrl : salvarAvatar()
+ctrl -> aluno : exibirMapaTesouro()
+deactivate ctrl
+
+@enduml
 ```
+

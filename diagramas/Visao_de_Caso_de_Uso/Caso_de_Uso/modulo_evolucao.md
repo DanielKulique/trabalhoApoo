@@ -1,18 +1,25 @@
-# Modulo Evolucao
+﻿# Modulo Evolucao
 
 ## Diagrama de Caso de Uso
 
-```mermaid
-flowchart LR
-    explorador((Explorador))
-    mestre((Mestre da Jornada))
+```plantuml
+@startuml
+left to right direction
 
-    uc1([Consultar Conquistas])
-    uc2([Consultar Evolucao de Poder])
-    uc3([Consultar Ultima Atividade])
+actor "Explorador" as explorador
+actor "Mestre da Jornada" as mestre
 
-    explorador --> uc1
-    explorador --> uc2
-    explorador --> uc3
-    mestre --> uc2
+rectangle "Sistema Gamificado de Atividades - Modulo Evolucao" as sistema {
+    usecase "Consultar Conquistas" as uc_conquistas
+    usecase "Consultar Evolucao de Poder" as uc_evolucao
+    usecase "Consultar Ultima Atividade" as uc_ultima
+}
+
+explorador --> uc_conquistas
+explorador --> uc_evolucao
+explorador --> uc_ultima
+mestre --> uc_evolucao
+
+@enduml
 ```
+

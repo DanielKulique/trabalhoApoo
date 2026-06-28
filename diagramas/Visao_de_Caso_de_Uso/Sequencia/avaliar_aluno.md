@@ -1,38 +1,59 @@
-# Avaliar Aluno
+﻿# Avaliar Aluno
 
 ## Diagrama de Sequencia - Registrar Evolucao do Poder
 
-```mermaid
-sequenceDiagram
-    participant prof as "prof : MestreJornada"
-    participant ctrl as "ctrl : ControladorAvaliacao"
-    participant m as "m : Missao"
-    participant a as "a : Avaliacao"
-    participant e as "e : Emblema"
-    participant d as "d : DiarioExplorador"
+```plantuml
+@startuml
+autonumber
 
-    prof->>ctrl: selecionarExploradorEMissao()
-    ctrl->>m: verificarPrazo()
-    m-->>ctrl: prazoValido
+actor "prof : MestreJornada" as prof
+participant "ctrl : ControladorAvaliacao" as ctrl
+participant "m : Missao" as missao
+participant "a : Avaliacao" as avaliacao
+participant "e : Emblema" as emblema
+participant "d : DiarioExplorador" as diario
 
-    alt missao dentro do prazo
-        ctrl-->>prof: exibirEscalaConquista()
-        prof->>ctrl: atribuirNivel(nivel)
-        ctrl->>a: registrar()
-        a->>a: validarDados()
-        a-->>ctrl: avaliacaoRegistrada
-        alt nivel maior ou igual AVENTUREIRO
-            ctrl->>e: gerarEmblema()
-            e-->>ctrl: emblemaGerado
-            ctrl->>d: adicionarConquista()
-            d-->>ctrl: diarioAtualizado
-        else nivel EM_TREINAMENTO
-            ctrl->>d: registrarPendencia()
-            d-->>ctrl: pendenciaRegistrada
-            ctrl-->>prof: sugerirAcompanhamento()
-        end
-        ctrl-->>prof: confirmarRegistro()
-    else missao fora do prazo
-        ctrl-->>prof: exibirErroPrazoEncerrado()
+prof -> ctrl : selecionarExploradorEMissao()
+activate ctrl
+ctrl -> missao : verificarPrazo()
+activate missao
+missao --> ctrl : prazoValido
+deactivate missao
+
+alt missao dentro do prazo
+    ctrl -> prof : exibirEscalaConquista()
+    prof -> ctrl : atribuirNivel(nivel)
+
+    ctrl -> avaliacao : registrar()
+    activate avaliacao
+    avaliacao -> avaliacao : validarDados()
+    avaliacao --> ctrl : avaliacaoRegistrada
+    deactivate avaliacao
+
+    alt nivel maior ou igual AVENTUREIRO
+        ctrl -> emblema : gerarEmblema()
+        activate emblema
+        emblema --> ctrl : emblemaGerado
+        deactivate emblema
+
+        ctrl -> diario : adicionarConquista()
+        activate diario
+        diario --> ctrl : diarioAtualizado
+        deactivate diario
+    else nivel EM_TREINAMENTO
+        ctrl -> diario : registrarPendencia()
+        activate diario
+        diario --> ctrl : pendenciaRegistrada
+        deactivate diario
+        ctrl -> prof : sugerirAcompanhamento()
     end
+
+    ctrl -> prof : confirmarRegistro()
+else missao fora do prazo
+    ctrl -> prof : exibirErroPrazoEncerrado()
+end
+
+deactivate ctrl
+@enduml
 ```
+
