@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "mermaidchart.vscode-mermaid-chart"
+  ],
+  "unwantedRecommendations": [
+    "bierner.markdown-mermaid"
+  ]
+}
