@@ -15,23 +15,37 @@ abstract class Usuario {
     +getNome() String
 }
 
-class Explorador {
+class Aluno {
     -String avatar
     -Date dataNascimento
     -boolean possuiDeficiencia
     +personalizarAvatar(avatar String) void
     +visualizarMapa() MapaTesouro
-    +consultarDiario() DiarioExplorador
+    +consultarDiario() DiarioAluno
     +getEmblemas() List
 }
 
-class MestreJornada {
+class PerfilHeroi {
+    -String nome
+    -Date dataNascimento
+    -String emailResponsavel
+    -String avatar
+    -boolean primeiroAcesso
+    -boolean possuiDeficiencia
+    +carregarPerfil() PerfilHeroi
+    +salvarAvatar(avatar String) void
+    +isPrimeiroAcesso() boolean
+}
+
+class Professor {
     -String registro
     -List turmas
-    +criarMissao(m Missao) void
-    +registrarEvolucao(e Explorador, nivel EscalaConquista) Avaliacao
-    +visualizarDiario(e Explorador) DiarioExplorador
+    +criarAtividade(m Atividade) void
+    +registrarEvolucao(e Aluno, nivel EscalaConquista) Avaliacao
+    +visualizarDiario(e Aluno) DiarioAluno
     +gerenciarTurma(t Turma) void
+    +aprovarCarta(c CartaProgresso) void
+    +editarCarta(c CartaProgresso, conteudo String) void
 }
 
 class Pedagogo {
@@ -45,6 +59,7 @@ class Responsavel {
     -String telefone
     -List filhos
     +receberCarta(c CartaProgresso) void
+    +consultarCarta(c CartaProgresso) String
 }
 
 class IdentidadeDigital {
@@ -66,22 +81,27 @@ class EquipamentoApoio {
 
 class Turma {
     -String id
+    -String codigo
+    -String turno
     -int anoLetivo
-    -int maxExploradores
-    +adicionarExplorador(e Explorador) boolean
-    +getExploradores() List
+    -int maxAlunos
+    +adicionarAluno(e Aluno) boolean
+    +removerAluno(e Aluno) boolean
+    +getAlunos() List
     +isCheio() boolean
 }
 
-class Missao {
+class Atividade {
     -String id
     -String titulo
     -String tipo
     -Date dataInicio
     -Date dataFim
+    -List turmasParticipantes
     +isAtiva() boolean
     +getDuracao() int
     +getTipo() String
+    +vincularTurma(t Turma) void
 }
 
 class Avaliacao {
@@ -95,9 +115,8 @@ class Avaliacao {
 
 enum EscalaConquista {
     LENDARIO
-    EPICO
-    HEROI
-    AVENTUREIRO
+    MESTRE
+    COMPETENTE
     EM_TREINAMENTO
 }
 
@@ -110,7 +129,7 @@ class Emblema {
     +getDescricao() String
 }
 
-class DiarioExplorador {
+class DiarioAluno {
     -String id
     -Date periodoInicio
     -Date periodoFim
@@ -120,11 +139,11 @@ class DiarioExplorador {
 }
 
 class MapaTesouro {
-    -List missoesConcluidas
-    -List missoesProximas
+    -List atividadesConcluidas
+    -List atividadesProximas
     +exibirMapa() void
-    +getMissaoConcluida() List
-    +getMissaoFutura() List
+    +getAtividadeConcluida() List
+    +getAtividadeFutura() List
 }
 
 class PainelAnalitico {
@@ -139,40 +158,61 @@ class CartaProgresso {
     -String id
     -String conteudo
     -Date dataGeracao
+    -EstadoCarta estado
     -boolean enviada
     +gerar(historico List) void
+    +atualizarConteudo(conteudo String) void
+    +marcarEnviada() void
+    +agendarRetentativa(horas int) void
     +enviar(dest String) boolean
     +getConteudo() String
 }
 
-class SistemaIA {
-    +gerarCarta(e Explorador, ciclo Date) CartaProgresso
-    +analisarHistorico(avaliacoes List) String
-    +gerarMensagemIncentivo(e Explorador) String
+enum EstadoCarta {
+    GERANDO
+    GERADA
+    EM_REVISAO
+    EDITADA
+    APROVADA
+    ENVIANDO
+    ENVIADA
+    PENDENTE
+    CANCELADA
+    ERRO_PROCESSAMENTO
 }
 
-Usuario <|-- Explorador
-Usuario <|-- MestreJornada
+class "Sistema IA" as sistema_ia {
+    +gerarCarta(e Aluno, ciclo Date) CartaProgresso
+    +analisarHistorico(avaliacoes List) String
+    +gerarMensagemIncentivo(e Aluno) String
+    +exibirPrevia(c CartaProgresso) void
+    +enviarEmail(c CartaProgresso) boolean
+}
+
+Usuario <|-- Aluno
+Usuario <|-- Professor
 Usuario <|-- Pedagogo
 Usuario <|-- Responsavel
-Explorador "1" --> "1" IdentidadeDigital : possui
-Explorador "0..1" --> "1" EquipamentoApoio : usa
-Explorador "1" --> "1" DiarioExplorador : tem
-Explorador "0..*" --> "0..*" Emblema : coleciona
-Explorador "1" --> "1" MapaTesouro : visualiza
-Turma "1" o-- "1..10" Explorador : agrupa
-Turma "1" --> "0..*" Missao : contem
-MestreJornada "1" --> "0..*" Turma : gerencia
-MestreJornada "1" --> "0..*" Avaliacao : registra
+Aluno "1" *-- "1" PerfilHeroi : possui
+Aluno "1" --> "1" IdentidadeDigital : possui
+Aluno "0..1" --> "1" EquipamentoApoio : usa
+Aluno "1" --> "1" DiarioAluno : tem
+Aluno "0..*" --> "0..*" Emblema : coleciona
+Aluno "1" --> "1" MapaTesouro : visualiza
+Turma "1" o-- "1..10" Aluno : agrupa
+Turma "0..*" -- "0..*" Atividade : participa de
+Professor "1" --> "0..*" Turma : gerencia
+Professor "1" --> "0..*" Avaliacao : registra
 Pedagogo "1" --> "0..*" Turma : balanceia
 Pedagogo "1" --> "1" PainelAnalitico : acessa
 Avaliacao "1" --> "1" EscalaConquista : usa
 Avaliacao "1" --> "1" Emblema : gera
-Avaliacao "1" --> "1" Missao : refere
-DiarioExplorador "1" --> "0..*" Avaliacao : consolida
-SistemaIA "1" --> "0..*" CartaProgresso : gera
+Avaliacao "1" --> "1" Atividade : refere
+DiarioAluno "1" --> "0..*" Avaliacao : consolida
+sistema_ia "1" --> "0..*" CartaProgresso : gera
 CartaProgresso "1" --> "1" Responsavel : enviada a
-Responsavel "1" --> "1..*" Explorador : responsavel por
+CartaProgresso "1" --> "1" EstadoCarta : possui
+Responsavel "1" --> "1..*" Aluno : responsavel por
 @enduml
 ```
 
@@ -190,13 +230,13 @@ class TelaLogin {
 
 class TelaMapaTesouro {
     -MapaTesouro mapaTesouro
-    -Explorador explorador
+    -Aluno aluno
     +exibirTela() void
     +renderizarMapa() void
 }
 
 class TelaPerfilHeroi {
-    -Explorador explorador
+    -Aluno aluno
     -EquipamentoApoio equipamentoApoio
     +exibirTela() void
     +atualizarPerfil() void
@@ -210,31 +250,47 @@ class TelaVisaoGuardiao {
 }
 
 class TelaDiario {
-    -DiarioExplorador diarioExplorador
-    -Explorador explorador
+    -DiarioAluno diarioAluno
+    -Aluno aluno
     +exibirTela() void
     +exibirLinhaDoTempo() void
 }
 
-class TelaGerenciarMissoes {
-    -MestreJornada mestreJornada
-    -Missao missao
+class TelaGerenciarAtividades {
+    -Professor professor
+    -Atividade atividade
     +exibirTela() void
-    +salvarMissao() void
+    +salvarAtividade() void
+}
+
+class ControladorAcesso {
+    +validarAcesso(codigo String) boolean
+    +carregarPerfil(alunoId String) PerfilHeroi
+    +ativarApoio(e Aluno) void
+    +exibirMapaTesouro(e Aluno) void
+}
+
+class ControladorAvaliacao {
+    +selecionarAlunoEAtividade() void
+    +atribuirNivel(nivel EscalaConquista) Avaliacao
+    +confirmarRegistro() void
 }
 
 TelaLogin ..> Usuario
 TelaLogin ..> IdentidadeDigital
+TelaLogin ..> ControladorAcesso
 TelaMapaTesouro ..> MapaTesouro
-TelaMapaTesouro ..> Explorador
-TelaPerfilHeroi ..> Explorador
+TelaMapaTesouro ..> Aluno
+TelaPerfilHeroi ..> Aluno
 TelaPerfilHeroi ..> EquipamentoApoio
+TelaPerfilHeroi ..> PerfilHeroi
 TelaVisaoGuardiao ..> PainelAnalitico
 TelaVisaoGuardiao ..> Pedagogo
-TelaDiario ..> DiarioExplorador
-TelaDiario ..> Explorador
-TelaGerenciarMissoes ..> MestreJornada
-TelaGerenciarMissoes ..> Missao
+TelaDiario ..> DiarioAluno
+TelaDiario ..> Aluno
+TelaDiario ..> ControladorAvaliacao
+TelaGerenciarAtividades ..> Professor
+TelaGerenciarAtividades ..> Atividade
 @enduml
 ```
 
@@ -242,17 +298,17 @@ TelaGerenciarMissoes ..> Missao
 
 ```plantuml
 @startuml
-class ExploradorDAO {
+class AlunoDAO {
     +salvar() void
-    +buscarPorId() Explorador
+    +buscarPorId() Aluno
     +atualizar() void
     +deletar() void
     +buscarPorTurma() List
 }
 
-class MissaoDAO {
+class AtividadeDAO {
     +salvar() void
-    +buscarPorId() Missao
+    +buscarPorId() Atividade
     +atualizar() void
     +deletar() void
     +buscarAtivasPorPeriodo() List
@@ -263,7 +319,7 @@ class AvaliacaoDAO {
     +buscarPorId() Avaliacao
     +atualizar() void
     +deletar() void
-    +buscarPorExploradorECiclo() List
+    +buscarPorAlunoECiclo() List
 }
 
 class TurmaDAO {
@@ -282,10 +338,15 @@ class CartaDAO {
     +buscarPendentesEnvio() List
 }
 
-ExploradorDAO ..> Explorador
-MissaoDAO ..> Missao
+class ServicoEmail {
+    +enviar(destinatario String, assunto String, conteudo String) boolean
+}
+
+AlunoDAO ..> Aluno
+AtividadeDAO ..> Atividade
 AvaliacaoDAO ..> Avaliacao
 TurmaDAO ..> Turma
 CartaDAO ..> CartaProgresso
+CartaDAO ..> ServicoEmail
 @enduml
 ```

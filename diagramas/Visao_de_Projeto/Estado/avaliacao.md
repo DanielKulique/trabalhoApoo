@@ -1,36 +1,29 @@
-﻿# Avaliacao
+# Avaliacao
 
 ## Diagrama de Estado - Classe CartaProgresso
 
 ```plantuml
 @startuml
-[*] --> Gerada : SistemaIA.gerarCarta() / texto redigido automaticamente
+[*] --> Gerando : Sistema IA.gerarCarta()
 
-Gerada --> EmRevisao : SistemaIA.exibirPrevia() / aguardar aprovacao do Mestre
-EmRevisao --> Aprovada : MestreJornada.aprovarCarta()
-EmRevisao --> Editada : MestreJornada.editarCarta() / conteudo atualizado
-Editada --> Aprovada : MestreJornada.aprovarCarta()
-Aprovada --> Enviando : SistemaIA.enviarEmail()
+Gerando --> Gerada : [ha conquistas] / gerarTexto()
+Gerando --> Gerada : [nenhuma conquista] / gerarMensagemIncentivo()
+Gerando --> ErroProcessamento : [falha na IA] / registrarLog()
+
+Gerada --> EmRevisao : Sistema IA.exibirPrevia() / aguardar aprovacao do Professor
+EmRevisao --> Aprovada : Professor.aprovarCarta()
+EmRevisao --> Editada : Professor.editarCarta() / conteudo atualizado
+Editada --> Aprovada : Professor.aprovarCarta()
+Aprovada --> Enviando : Sistema IA.enviarEmail()
 
 Enviando --> Enviada : confirmar [envio confirmado] / marcarEnviada()
 Enviando --> Pendente : falhar [falha no envio] / agendarRetentativa(24h)
 Pendente --> Enviando : retentar [retentativa agendada disparada]
-Pendente --> Cancelada : abortar [3 tentativas sem sucesso] / notificar Mestre
+Pendente --> Cancelada : abortar [3 tentativas sem sucesso] / notificar Professor
 
 Enviada --> [*]
 Cancelada --> [*]
-
-state "Gerada" as gerada_composta {
-    [*] --> GeradaComConquistas
-    GeradaComConquistas --> GeradaComIncentivo : classificar [nenhuma conquista] / gerar mensagem motivacional
-    GeradaComIncentivo --> GeradaComConquistas : classificar [ha conquistas no ciclo]
-}
-
-state "Enviando" as enviando_composto {
-    [*] --> AguardandoServidor
-    AguardandoServidor --> Confirmada : retorno [servidor respondeu OK]
-    AguardandoServidor --> ErroEnvio : timeout [timeout ou falha SMTP]
-}
+ErroProcessamento --> Gerando : retentar [2 horas depois]
 
 @enduml
 ```

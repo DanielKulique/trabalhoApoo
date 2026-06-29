@@ -1,4 +1,4 @@
-﻿# Classe Avaliacao
+# Classe Avaliacao
 
 ## Diagrama de Atividades - Operacao registrar
 
@@ -6,25 +6,25 @@
 @startuml
 start
 
-|Mestre da Jornada|
-:selecionar explorador e missao;
+|Professor|
+:selecionar aluno e atividade;
 :escolher nivel;
 
 |Avaliacao|
 :receber dados;
 if (dados validos?) then (sim)
     :persistir avaliacao;
-    if (nivel >= AVENTUREIRO?) then (sim)
+    if (nivel >= COMPETENTE?) then (sim)
         |Emblema|
         :gerar emblema;
-        :associar ao Explorador;
+        :associar ao Aluno;
 
-        |DiarioExplorador|
+        |DiarioAluno|
         :adicionar conquista;
         :atualizar linha do tempo;
         stop
     else (nao)
-        |DiarioExplorador|
+        |DiarioAluno|
         :registrar pendencia;
         stop
     endif

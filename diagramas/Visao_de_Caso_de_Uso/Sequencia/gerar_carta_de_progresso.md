@@ -1,26 +1,26 @@
-﻿# Gerar Carta de Progresso
+# Gerar Carta de Progresso
 
-## Diagrama de Sequencia - Gerar Carta de Progresso SistemaIA
+## Diagrama de Sequencia - Gerar Carta de Progresso Sistema IA
 
 ```plantuml
 @startuml
 autonumber
 
-participant "ia : SistemaIA" as ia
-participant "d : DiarioExplorador" as diario
+participant "ia : Sistema IA" as ia
+participant "d : DiarioAluno" as diario
 participant "c : CartaProgresso" as carta
-actor "prof : MestreJornada" as prof
+actor "professor : Professor" as professor
 participant "srv : ServicoEmail" as srv
 actor "resp : Responsavel" as resp
 
 ia -> ia : detectarFimDeCiclo()
 activate ia
-ia -> diario : listarExploradores()
+ia -> diario : listarAlunos()
 activate diario
-diario --> ia : listaExploradores
+diario --> ia : listaAlunos
 deactivate diario
 
-loop para cada explorador
+loop para cada aluno
     ia -> diario : coletarHistorico()
     activate diario
     diario --> ia : historicoConsolidado
@@ -40,16 +40,16 @@ loop para cada explorador
         deactivate carta
     end
 
-    ia -> prof : exibirPrevia()
+    ia -> professor : exibirPrevia()
     opt professor edita carta
-        prof -> ia : solicitarEdicao()
+        professor -> ia : solicitarEdicao()
         ia -> carta : atualizarConteudo()
         activate carta
         carta --> ia : conteudoAtualizado
         deactivate carta
     end
 
-    prof -> ia : aprovarCarta()
+    professor -> ia : aprovarCarta()
     ia -> srv : enviarEmail()
     activate srv
     srv --> ia : statusEnvio

@@ -1,4 +1,4 @@
-﻿# Avaliar Aluno
+# Avaliar Aluno
 
 ## Diagrama de Sequencia - Registrar Evolucao do Poder
 
@@ -6,23 +6,23 @@
 @startuml
 autonumber
 
-actor "prof : MestreJornada" as prof
+actor "professor : Professor" as professor
 participant "ctrl : ControladorAvaliacao" as ctrl
-participant "m : Missao" as missao
+participant "m : Atividade" as atividade
 participant "a : Avaliacao" as avaliacao
 participant "e : Emblema" as emblema
-participant "d : DiarioExplorador" as diario
+participant "d : DiarioAluno" as diario
 
-prof -> ctrl : selecionarExploradorEMissao()
+professor -> ctrl : selecionarAlunoEAtividade()
 activate ctrl
-ctrl -> missao : verificarPrazo()
-activate missao
-missao --> ctrl : prazoValido
-deactivate missao
+ctrl -> atividade : verificarPrazo()
+activate atividade
+atividade --> ctrl : prazoValido
+deactivate atividade
 
-alt missao dentro do prazo
-    ctrl -> prof : exibirEscalaConquista()
-    prof -> ctrl : atribuirNivel(nivel)
+alt atividade dentro do prazo
+    ctrl -> professor : exibirEscalaConquista()
+    professor -> ctrl : atribuirNivel(nivel)
 
     ctrl -> avaliacao : registrar()
     activate avaliacao
@@ -30,7 +30,7 @@ alt missao dentro do prazo
     avaliacao --> ctrl : avaliacaoRegistrada
     deactivate avaliacao
 
-    alt nivel maior ou igual AVENTUREIRO
+    alt nivel maior ou igual COMPETENTE
         ctrl -> emblema : gerarEmblema()
         activate emblema
         emblema --> ctrl : emblemaGerado
@@ -45,12 +45,12 @@ alt missao dentro do prazo
         activate diario
         diario --> ctrl : pendenciaRegistrada
         deactivate diario
-        ctrl -> prof : sugerirAcompanhamento()
+        ctrl -> professor : sugerirAcompanhamento()
     end
 
-    ctrl -> prof : confirmarRegistro()
-else missao fora do prazo
-    ctrl -> prof : exibirErroPrazoEncerrado()
+    ctrl -> professor : confirmarRegistro()
+else atividade fora do prazo
+    ctrl -> professor : exibirErroPrazoEncerrado()
 end
 
 deactivate ctrl

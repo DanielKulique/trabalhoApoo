@@ -1,6 +1,6 @@
 # Sistema Gamificado de Atividades - Projeto APOO
 
-Este repositório contém os modelos UML em Markdown + Mermaid para o projeto APOO.
+Este repositório contém os modelos UML em Markdown + PlantUML para o projeto APOO.
 
 ## Estrutura
 
@@ -10,6 +10,8 @@ Este repositório contém os modelos UML em Markdown + Mermaid para o projeto AP
 - `diagramas/Visao_de_Projeto/Classe`: diagrama de classes em camadas.
 - `diagramas/Visao_de_Projeto/Atividades`: diagramas de atividades.
 - `diagramas/Visao_de_Projeto/Estado`: diagramas de estado.
+- `diagramas/telas`: prototipos de telas por perfil e revisao de aderencia aos casos de uso.
+- `diagramas/decisoes_modelagem_turma_atividade.md`: explicacao da separacao entre turmas, turnos e atividades.
 
 ## Dependencias
 
@@ -17,19 +19,18 @@ Este repositório contém os modelos UML em Markdown + Mermaid para o projeto AP
 Instale o Visual Studio Code:
 - https://code.visualstudio.com/
 
-### 2) Extensao Mermaid recomendada
-No VS Code, instale a extensao oficial:
-- `mermaidchart.vscode-mermaid-chart`
+### 2) Extensao PlantUML recomendada
+No VS Code, instale uma extensao compativel com PlantUML, por exemplo:
+- `jebbs.plantuml`
 
-Opcional (se desejar usar o preview nativo do Markdown do VS Code):
-- Ativar `"markdown.mermaid.enabled": true` em `.vscode/settings.json`.
+Tambem e necessario ter Java instalado para renderizar os diagramas PlantUML localmente.
 
 ## Como abrir e usar no VS Code
 
 1. Abra a pasta do projeto no VS Code.
 2. Abra qualquer arquivo `.md` dentro de `diagramas/`.
-3. Use `Ctrl+Shift+V` para abrir o Markdown Preview.
-4. Para abrir Preview ao lado: `Ctrl+K V`.
+3. Abra o preview da extensao PlantUML para renderizar o bloco `plantuml`.
+4. Use o Markdown Preview apenas para ler o texto de apoio dos arquivos.
 
 ## Como gerar a estrutura novamente (PowerShell)
 
@@ -42,7 +43,7 @@ Existe um script utilitario para criar a estrutura base:
 ## Fluxo recomendado de trabalho
 
 1. Edite um arquivo de modulo em `diagramas/Visao_de_Caso_de_Uso/Caso_de_Uso/`.
-2. Valide no preview Mermaid.
+2. Valide no preview PlantUML.
 3. Commit das alteracoes.
 
 ## Git - uso rapido
@@ -55,5 +56,5 @@ git commit -m "feat: atualiza diagramas UML"
 
 ## Observacoes
 
-- Prefira IDs sem acentos nos nos Mermaid para melhor compatibilidade.
+- Prefira IDs sem acentos nos elementos PlantUML para melhor compatibilidade.
 - Mantenha um diagrama por secao (`##`) para facilitar manutencao.

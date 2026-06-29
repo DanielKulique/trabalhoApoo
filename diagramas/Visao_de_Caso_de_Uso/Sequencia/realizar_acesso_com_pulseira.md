@@ -1,4 +1,4 @@
-﻿# Realizar Acesso com Pulseira
+# Realizar Acesso com Pulseira
 
 ## Diagrama de Sequencia - Acessar Sistema
 
@@ -6,7 +6,7 @@
 @startuml
 autonumber
 
-actor "aluno : Explorador" as aluno
+actor "aluno : Aluno" as aluno
 participant "ctrl : ControladorAcesso" as ctrl
 participant "id : IdentidadeDigital" as id
 participant "perfil : PerfilHeroi" as perfil

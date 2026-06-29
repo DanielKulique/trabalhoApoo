@@ -1,4 +1,4 @@
-﻿# Validar Credenciais Classe Login
+# Validar Credenciais Classe Login
 
 ## Diagrama de Atividades - Caso de Uso Acessar Sistema
 
@@ -6,7 +6,7 @@
 @startuml
 start
 
-|Explorador|
+|Aluno|
 :aproximar pulseira NFC ou QR;
 
 |Sistema|
@@ -21,19 +21,19 @@ if (codigo valido?) then (sim)
 
   :preparar tela inicial;
 
-  |Explorador|
+  |Aluno|
   if (primeiro acesso?) then (sim)
     :escolher avatar;
     |Sistema|
     :salvar avatar;
   endif
 
-  |Explorador|
+  |Aluno|
   :visualizar Mapa do Tesouro;
   stop
 else (nao)
   :exibir mensagem de erro;
-  |Mestre da Jornada|
+  |Professor|
   :verificar e entregar nova pulseira;
   stop
 endif

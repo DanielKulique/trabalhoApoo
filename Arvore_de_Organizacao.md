@@ -1,4 +1,4 @@
-﻿# Arvore de Organizacao dos Modelos
+# Arvore de Organizacao dos Modelos
 
 ```mermaid
 graph TD
@@ -9,7 +9,7 @@ graph TD
 	B1 --> B1a[Modulo_Acessibilidade.md]
 	B1 --> B1b[Modulo_Avaliacao.md]
 	B1 --> B1c[Modulo_Evolucao.md]
-	B1 --> B1d[Modulo_Missao.md]
+	B1 --> B1d[Modulo_Atividade.md]
 	B1 --> B1e[Modulo_Pessoal.md]
 	B1 --> B1f[Modulo_Turma.md]
 
@@ -31,6 +31,21 @@ graph TD
 
 	C --> C3[Estado]
 	C3 --> C3a[Avaliacao.md]
-	C3 --> C3b[Missao.md]
+	C3 --> C3b[Atividade.md]
+
+	A --> D[Telas]
+	D --> D1[Adm.pdf]
+	D --> D2[Fluxo_Aluno.pdf]
+	D --> D3[Fluxo_Pedagogo.pdf]
+	D --> D4[Fluxo_Professor.pdf]
+	D --> D5[Fluxo_Responsavel.pdf]
+	D --> D6[Revisao_Telas.md]
+	D --> D7[TestePng]
+	D7 --> D7a[Adm_Telas]
+	D7a --> D7a1[Analise_Coerencia_Adm_Telas.md]
+	D --> D8[Novas_Telas]
+	D8 --> D8a[Analise_Coerencia_Novas_Telas.md]
+
+	A --> E[Decisoes_Modelagem_Turma_Atividade.md]
 ```
 

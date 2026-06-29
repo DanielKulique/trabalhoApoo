@@ -1,36 +1,29 @@
-﻿# Realizar Acesso com Pulseira
+# Realizar Acesso com Pulseira
 
 ## Diagrama de Comunicacao
 
 ```plantuml
 @startuml
-autonumber
 
-actor "aluno : Explorador" as aluno
-participant "ctrl : ControladorAcesso" as ctrl
-participant "id : IdentidadeDigital" as id
-participant "perfil : PerfilHeroi" as perfil
-participant "eq : EquipamentoApoio" as eq
+left to right direction
 
-aluno -> ctrl : aproximarPulseira(codigoNFC)
-activate ctrl
-ctrl -> id : validarAcesso(codigo)
-activate id
-id --> ctrl : identidade confirmada
-deactivate id
-ctrl -> perfil : carregarPerfil(exploradorId)
-activate perfil
-perfil --> ctrl : dadosPerfil
-deactivate perfil
-ctrl -> ctrl : verificarDeficiencia()
-ctrl -> eq : ativar()
-activate eq
-eq --> ctrl : equipamento configurado
-deactivate eq
-ctrl -> aluno : escolherAvatar()
-aluno -> ctrl : salvarAvatar()
-ctrl -> aluno : exibirMapaTesouro()
-deactivate ctrl
+actor "aluno : Aluno" as aluno
+object "ctrl : ControladorAcesso" as ctrl
+object "id : IdentidadeDigital" as id
+object "perfil : PerfilHeroi" as perfil
+object "eq : EquipamentoApoio" as eq
+object "mapa : MapaTesouro" as mapa
+
+aluno --> ctrl : 1. aproximarPulseira(codigoNFC)
+ctrl --> id : 1.1 validarAcesso(codigo)
+id --> ctrl : 1.2 acessoValido
+ctrl --> perfil : 1.3 carregarPerfil(alunoId)
+perfil --> ctrl : 1.4 dadosPerfil
+ctrl --> eq : 1.5 [possuiDeficiencia] ativar()
+eq --> ctrl : 1.6 apoioAtivado
+ctrl --> perfil : 1.7 [primeiroAcesso] salvarAvatar(avatar)
+ctrl --> mapa : 1.8 carregarMapa()
+mapa --> aluno : 1.9 exibirMapaTesouro()
 
 @enduml
 ```

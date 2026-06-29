@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 $projectRoot = $PSScriptRoot
-$diagramasRoot = Join-Path $projectRoot "Diagramas"
+$diagramasRoot = Join-Path $projectRoot "diagramas"
 
 $directories = @(
 	"Visao_de_Caso_de_Uso",
@@ -18,7 +18,7 @@ $files = @(
 	"Visao_de_Caso_de_Uso/Caso_de_Uso/Modulo_Acessibilidade.md",
 	"Visao_de_Caso_de_Uso/Caso_de_Uso/Modulo_Avaliacao.md",
 	"Visao_de_Caso_de_Uso/Caso_de_Uso/Modulo_Evolucao.md",
-	"Visao_de_Caso_de_Uso/Caso_de_Uso/Modulo_Missao.md",
+	"Visao_de_Caso_de_Uso/Caso_de_Uso/Modulo_Atividade.md",
 	"Visao_de_Caso_de_Uso/Caso_de_Uso/Modulo_Pessoal.md",
 	"Visao_de_Caso_de_Uso/Caso_de_Uso/Modulo_Turma.md",
 	"Visao_de_Caso_de_Uso/Comunicacao/Realizar_Acesso_Com_Pulseira.md",
@@ -29,7 +29,7 @@ $files = @(
 	"Visao_de_Projeto/Atividades/Validar_Credenciais_Da_Classe_Login.md",
 	"Visao_de_Projeto/Classe/Diagrama_De_Classes.md",
 	"Visao_de_Projeto/Estado/Avaliacao.md",
-	"Visao_de_Projeto/Estado/Missao.md"
+	"Visao_de_Projeto/Estado/Atividade.md"
 )
 
 foreach ($directory in $directories) {
@@ -55,7 +55,7 @@ graph TD
 	B1 --> B1a[Modulo_Acessibilidade.md]
 	B1 --> B1b[Modulo_Avaliacao.md]
 	B1 --> B1c[Modulo_Evolucao.md]
-	B1 --> B1d[Modulo_Missao.md]
+	B1 --> B1d[Modulo_Atividade.md]
 	B1 --> B1e[Modulo_Pessoal.md]
 	B1 --> B1f[Modulo_Turma.md]
 
@@ -77,7 +77,7 @@ graph TD
 
 	C --> C3[Estado]
 	C3 --> C3a[Avaliacao.md]
-	C3 --> C3b[Missao.md]
+	C3 --> C3b[Atividade.md]
 ```
 "@
 

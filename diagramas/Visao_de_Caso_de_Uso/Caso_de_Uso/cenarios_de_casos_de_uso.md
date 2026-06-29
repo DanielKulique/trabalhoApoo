@@ -4,129 +4,160 @@
 
 | Campo | Descricao |
 |---|---|
-| Nome | Acessar Sistema |
-| Ator principal | Explorador |
-| Atores secundarios | Mestre da Jornada |
-| Pre-condicao | Explorador possui IdentidadeDigital ativa |
-| Pos-condicao | Explorador autenticado e com tela inicial carregada |
-| Relacionamentos UML | include Ativar Equipamento de Apoio; extend Personalizar Avatar |
+| **Nome** | Acessar Sistema |
+| **Ator Principal** | Aluno |
+| **Atores Secundarios** | Nenhum |
+| **Pre-condicao** | O Aluno possui uma pulseira fisica com Identidade Digital ativa. |
+| **Pos-condicao** | Aluno autenticado, interface configurada e carregada no Mapa do Tesouro. |
+| **Relacionamentos UML** | `<<include>>` Ativar Equipamento de Apoio; `<<extend>>` Personalizar Avatar. |
 
-### Fluxo principal
-1. Explorador aproxima pulseira NFC ou QR Code.
-2. Sistema valida a IdentidadeDigital.
-3. Sistema aplica verificacao de acessibilidade.
-4. Sistema inclui Ativar Equipamento de Apoio.
-5. Sistema carrega PerfilHeroi e abre o MapaTesouro.
+### Fluxo Principal
+1. O Aluno aproxima a pulseira com tecnologia NFC ou QR Code do dispositivo.
+2. O sistema le o codigo e valida a Identidade Digital do aluno.
+3. O sistema verifica as necessidades especiais no cadastro e inclui o caso de uso `Ativar Equipamento de Apoio`.
+4. O sistema aplica o layout personalizado, como alto contraste ou audio.
+5. O sistema carrega o Perfil do Heroi e abre a interface do Mapa do Tesouro.
 
-### Fluxo alternativo
-1. Se for primeiro acesso, o sistema executa o extend Personalizar Avatar.
-2. Explorador escolhe avatar e confirma salvamento.
-3. Sistema retorna para a tela inicial.
+### Fluxo Alternativo - Primeiro Acesso
+1. No passo 3, o sistema detecta que e o primeiro acesso do Aluno e aciona a extensao `Personalizar Avatar`.
+2. O Aluno escolhe sua personagem no catalogo e confirma.
+3. O sistema guarda a escolha e prossegue para o passo 5 do fluxo principal.
 
-### Fluxo de excecao
-1. Codigo da pulseira invalido.
-2. Sistema exibe erro de autenticacao.
-3. Sistema aciona Mestre da Jornada para suporte.
+### Fluxo de Excecao
+1. No passo 2, a leitura falha ou o codigo da pulseira e invalido.
+2. O sistema emite alerta sonoro discreto e exibe mensagem de erro orientativa.
+3. O acesso e bloqueado e o sistema orienta o aluno a procurar o Professor.
 
-## Cenario 2 - Registrar Evolucao do Poder
+---
 
-| Campo | Descricao |
-|---|---|
-| Nome | Registrar Evolucao do Poder |
-| Ator principal | Mestre da Jornada |
-| Atores secundarios | Explorador |
-| Pre-condicao | Missao vinculada ao Explorador existe no ciclo atual |
-| Pos-condicao | Avaliacao registrada no DiarioExplorador |
-| Relacionamentos UML | include Atribuir Selo de Prestigio; extend Gerar Alerta de Atencao |
-
-### Fluxo principal
-1. Mestre da Jornada seleciona Explorador e Missao.
-2. Sistema valida prazo da Missao.
-3. Mestre da Jornada informa nivel de EscalaConquista.
-4. Sistema registra Avaliacao.
-5. Sistema inclui Atribuir Selo de Prestigio quando nivel suficiente.
-6. Sistema confirma o registro.
-
-### Fluxo alternativo
-1. Se nivel for EM_TREINAMENTO, sistema executa extend Gerar Alerta de Atencao.
-2. DiarioExplorador recebe pendencia e orientacao de acompanhamento.
-
-### Fluxo de excecao
-1. Missao fora do prazo.
-2. Sistema bloqueia avaliacao e informa o Mestre da Jornada.
-
-## Cenario 3 - Acessar Visao do Guardiao
+## Cenario 2 - Consultar Diario
 
 | Campo | Descricao |
 |---|---|
-| Nome | Acessar Visao do Guardiao |
-| Ator principal | Pedagogo |
-| Atores secundarios | SistemaIA |
-| Pre-condicao | Pedagogo autenticado no sistema |
-| Pos-condicao | PainelAnalitico exibido com filtro aplicado |
-| Relacionamentos UML | include Filtrar Evolucao por Ciclos |
+| **Nome** | Consultar Diario |
+| **Ator Principal** | Professor ou Pedagogo |
+| **Atores Secundarios** | Nenhum |
+| **Pre-condicao** | Usuario autenticado e com turma vinculada sob sua responsabilidade. |
+| **Pos-condicao** | Diario do Aluno apresentado na linha do tempo com historico disponivel. |
+| **Relacionamentos UML** | `<<extend>>` Atribuir Nivel Semanal; `<<extend>>` Consultar Atividade Realizada. |
 
-### Fluxo principal
-1. Pedagogo abre a Visao do Guardiao.
-2. Sistema inclui Filtrar Evolucao por Ciclos.
-3. Sistema apresenta indicadores no PainelAnalitico.
+### Fluxo Principal
+1. O usuario acessa a listagem da turma e seleciona o Aluno pretendido.
+2. O sistema pesquisa as informacoes consolidadas no banco de dados.
+3. O sistema gera o Diario do Aluno e exibe a linha do tempo visual de conquistas.
 
-### Fluxo alternativo
-1. Alternativo A: Pedagogo troca ciclo de analise e sistema recalcula indicadores.
-2. Alternativo B: Pedagogo compara duas Turmas lado a lado.
+### Fluxo Alternativo A - Professor avalia a semana
+1. Na tela do diario, o Professor decide fechar o ciclo e aciona `Atribuir Nivel Semanal`.
+2. O Professor seleciona o desempenho geral obtido na Escala de Conquista: Lendario, Mestre, Competente ou Em Treinamento.
+3. O sistema registra o nivel e atualiza o historico do aluno.
 
-### Fluxo de excecao
-1. Nenhum dado para o ciclo selecionado.
-2. Sistema exibe aviso e sugere outro ciclo.
+### Fluxo Alternativo B - Navegar para a atividade
+1. Na linha do tempo, o usuario decide detalhar uma entrega especifica e aciona `Consultar Atividade Realizada`.
+2. O sistema abre a interface de entrega do aluno, permitindo alterar nivel alcancado e adicionar observacoes.
 
-## Cenario 4 - Manter Perfil do Heroi
+### Fluxo de Excecao
+1. No passo 2, o sistema identifica que nao ha registro de atividade para o aluno no periodo selecionado.
+2. O sistema exibe a mensagem "Este Aluno ainda nao iniciou a sua jornada neste ciclo".
+3. A tela do diario e carregada vazia com botao para regressar a lista da turma.
+
+---
+
+## Cenario 3 - Consultar Analise Estatistica
 
 | Campo | Descricao |
 |---|---|
-| Nome | Manter Perfil do Heroi |
-| Ator principal | Mestre da Jornada ou Pedagogo |
-| Atores secundarios | Responsavel |
-| Pre-condicao | Usuario com permissao de gestao cadastral |
-| Pos-condicao | PerfilHeroi criado ou atualizado com dados validos |
-| Relacionamentos UML | extend Ativar Equipamento de Apoio |
+| **Nome** | Consultar Analise Estatistica |
+| **Ator Principal** | Pedagogo |
+| **Atores Secundarios** | Nenhum |
+| **Pre-condicao** | Pedagogo autenticado no sistema. |
+| **Pos-condicao** | Painel Analitico renderizado com indicadores de evolucao por ciclo. |
+| **Relacionamentos UML** | `<<include>>` Filtrar por Periodo. |
 
-### Fluxo principal
-1. Mestre da Jornada ou Pedagogo abre manutencao do perfil.
-2. Sistema recebe dados cadastrais do Explorador e Responsavel.
-3. Sistema valida campos obrigatorios.
-4. Sistema salva PerfilHeroi.
+### Fluxo Principal
+1. O Pedagogo acessa a interface Visao do Guardiao.
+2. O sistema inclui o caso de uso `Filtrar por Periodo` para delimitar o escopo dos dados.
+3. O sistema processa os dados de evolucao de todas as turmas.
+4. O Painel Analitico e renderizado com graficos estatisticos de desempenho coletivo.
 
-### Fluxo alternativo
-1. Em modo de edicao, usuario altera dados existentes.
-2. Se houver deficiencia declarada, sistema executa extend Ativar Equipamento de Apoio.
+### Fluxo Alternativo - Comparacao de turmas
+1. No passo 4, o Pedagogo seleciona a opcao "Comparar Turmas".
+2. O Pedagogo seleciona duas turmas distintas do ano letivo corrente.
+3. O sistema redesenha os graficos com os dados estatisticos lado a lado.
 
-### Fluxo de excecao
-1. Email do Responsavel invalido.
-2. Sistema bloqueia cadastro e solicita correcao.
+### Fluxo de Excecao
+1. No passo 3, o banco de dados falha ou retorna dados inconsistentes sobre o ciclo avaliado.
+2. O sistema exibe o aviso "Indicadores indisponiveis para este periodo".
+3. O painel bloqueia os graficos e oferece opcao para exportar relatorio bruto de contingencia.
+
+---
+
+## Cenario 4 - Cadastrar Perfil
+
+| Campo | Descricao |
+|---|---|
+| **Nome** | Cadastrar Perfil |
+| **Ator Principal** | Professor ou Pedagogo |
+| **Atores Secundarios** | Responsavel |
+| **Pre-condicao** | Usuario com permissoes administrativas de escrita. |
+| **Pos-condicao** | Perfil do Heroi salvo com sucesso e codigo de resgate disparado. |
+| **Relacionamentos UML** | `<<extend>>` Ativar Equipamento de Apoio. |
+
+### Fluxo Principal
+1. O usuario abre o formulario de cadastro de alunos.
+2. O usuario preenche os dados essenciais: nome, data de nascimento e e-mail dos responsaveis.
+3. O sistema valida a consistencia de todos os campos obrigatorios.
+4. O sistema grava o Perfil do Heroi no banco de dados.
+5. O sistema gera uma chave unica e envia o codigo de resgate para o e-mail do Responsavel.
+
+### Fluxo Alternativo - Declaracao de deficiencia
+1. No passo 2, o usuario ativa a opcao "Precisa de Equipamento de Apoio".
+2. O sistema aciona a extensao `Ativar Equipamento de Apoio`.
+3. O formulario abre campos adicionais para definir audio-descricao ou alto contraste.
+4. O usuario escolhe as configuracoes de acessibilidade e o fluxo retorna ao passo 3.
+
+### Fluxo de Excecao
+1. No passo 3, a validacao detecta e-mail invalido ou em branco.
+2. O sistema realca o campo com erro e bloqueia o botao de salvar.
+3. O processo fica interrompido ate que o usuario insira e-mail valido para o Responsavel.
+
+---
 
 ## Cenario 5 - Gerar Carta de Progresso
 
 | Campo | Descricao |
 |---|---|
-| Nome | Gerar Carta de Progresso |
-| Ator principal | SistemaIA |
-| Atores secundarios | Mestre da Jornada, Responsavel |
-| Pre-condicao | Fim de ciclo detectado e historico disponivel |
-| Pos-condicao | CartaProgresso gerada e enviada ou pendente de retentativa |
-| Relacionamentos UML | include Enviar Carta aos Responsaveis; extend Gerar Mensagem de Incentivo |
+| **Nome** | Gerar Carta de Progresso |
+| **Ator Principal** | Sistema IA |
+| **Atores Secundarios** | Professor; Responsavel |
+| **Pre-condicao** | Fim de ciclo semanal ou mensal com historico de evolucao disponivel. |
+| **Pos-condicao** | Carta gerada por IA, aprovada e disponibilizada ao Responsavel. |
+| **Relacionamentos UML** | `<<include>>` Consultar Diario; `<<extend>>` Consultar Carta de Progresso. |
 
-### Fluxo principal
-1. SistemaIA detecta fim do ciclo.
-2. SistemaIA consolida historico do Explorador.
-3. SistemaIA gera CartaProgresso.
-4. SistemaIA inclui Enviar Carta aos Responsaveis.
-5. Sistema registra status de entrega.
+### Fluxo Principal
+1. O motor de agendamento do sistema detecta o fim do ciclo.
+2. O Sistema IA recolhe o historico de emblemas e escalas de conquista de um Aluno.
+3. O Sistema IA analisa os dados consolidados, por exemplo: "3 selos de marcenaria e desempenho Mestre".
+4. O Sistema IA redige automaticamente um texto personalizado com tom acolhedor.
+5. O sistema exibe a previa da carta ao Professor para revisao.
+6. O Professor aprova a carta.
+7. O sistema envia a Carta de Progresso ao Responsavel e a disponibiliza para consulta.
 
-### Fluxo alternativo
-1. Mestre da Jornada revisa e edita a carta antes do envio.
-2. SistemaIA atualiza conteudo e envia versao aprovada.
+### Fluxo Alternativo - Aluno sem atividades no ciclo
+1. No passo 2, o Sistema IA identifica que o aluno esteve ausente ou nao possui registros de evolucao no ciclo.
+2. O Sistema IA usa um modelo de acolhimento e suporte emocional.
+3. A carta incentiva o retorno do aluno as atividades no proximo ciclo e o fluxo segue para o passo 5.
 
-### Fluxo de excecao
-1. Falha no envio da carta.
-2. Sistema agenda retentativa em 24h.
-3. Apos 3 falhas, sistema cancela envio e notifica o Mestre da Jornada.
+### Fluxo Alternativo - Professor edita a previa
+1. No passo 5, o Professor identifica necessidade de ajuste no texto.
+2. O Professor solicita edicao da carta e atualiza o conteudo.
+3. O sistema guarda a versao editada e retorna ao passo 6 do fluxo principal.
+
+### Fluxo de Excecao - Falha na IA
+1. No passo 3, o motor de inteligencia artificial falha ao processar os dados ou perde conexao.
+2. O sistema interrompe a escrita, registra log de falha de IA e altera o estado da carta para "Erro de Processamento".
+3. O sistema agenda nova tentativa automatica de geracao em segundo plano para 2 horas depois.
+
+### Fluxo de Excecao - Falha no envio
+1. No passo 7, o servico de e-mail falha ao enviar a carta ao Responsavel.
+2. O sistema marca a carta como "Pendente" e agenda retentativa automatica em 24 horas.
+3. Apos tres tentativas sem sucesso, o sistema cancela o envio e notifica o Professor.
